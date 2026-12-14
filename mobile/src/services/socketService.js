@@ -4,7 +4,7 @@ let ws = null;
 let reconnectTimer = null;
 let connectionEpoch = 0;
 
-const DEFAULT_HOST = 'https://carecuard-trong.onrender.com';
+const DEFAULT_HOST = 'https://careguardpro.onrender.com';
 const API_KEY = (typeof process !== 'undefined' && process.env?.EXPO_PUBLIC_API_KEY)
   ? process.env.EXPO_PUBLIC_API_KEY.trim()
   : '';

@@ -106,7 +106,7 @@ function MainApp() {
   const [activeAlert, setActiveAlert] = useState(null);
   const [connectionAlert, setConnectionAlert] = useState(null);
 
-  const DEFAULT_SERVER_URL = process.env.EXPO_PUBLIC_SERVER_URL || 'https://carecuard-trong.onrender.com';
+  const DEFAULT_SERVER_URL = process.env.EXPO_PUBLIC_SERVER_URL || 'https://careguardpro.onrender.com';
   const [serverUrl, setServerUrl] = useState(DEFAULT_SERVER_URL);
   const [serverUrlInput, setServerUrlInput] = useState(DEFAULT_SERVER_URL);
   const [isServerModalVisible, setIsServerModalVisible] = useState(false);
@@ -715,7 +715,7 @@ function MainApp() {
               style={styles.textInput}
               value={serverUrlInput}
               onChangeText={setServerUrlInput}
-              placeholder="VD: https://carecuard-trong.onrender.com"
+              placeholder="VD: https://careguardpro.onrender.com"
               placeholderTextColor="#64748B"
               autoCapitalize="none"
               autoCorrect={false}
@@ -735,7 +735,7 @@ function MainApp() {
                   justifyContent: 'center'
                 }}
                 onPress={() => {
-                  setServerUrlInput('https://carecuard-trong.onrender.com');
+                  setServerUrlInput('https://careguardpro.onrender.com');
                   setServerPingStatus(null);
                 }}
               >

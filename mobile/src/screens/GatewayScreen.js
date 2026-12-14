@@ -6,7 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { connectRealBLE, disconnectBLE } from '../services/bleService';
 import { forwardBleTelemetry, forwardBleAlert, forwardBleCancel } from '../services/socketService';
 
-export default function GatewayScreen({ serverUrl = 'https://carecuard-trong.onrender.com', activeDeviceId = 'CARE_S3_01' }) {
+export default function GatewayScreen({ serverUrl = 'https://careguardpro.onrender.com', activeDeviceId = 'CARE_S3_01' }) {
   const [isGatewayActive, setIsGatewayActive] = useState(false);
   const [isConnecting, setIsConnecting] = useState(false);
   const [gatewayStatus, setGatewayStatus] = useState('Chưa kích hoạt');

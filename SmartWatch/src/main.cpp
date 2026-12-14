@@ -35,7 +35,7 @@
 #define SECRET_API_AUTH_TOKEN ""
 #endif
 
-const char *CLOUD_SERVER_HOST = "https://carecuard-trong.onrender.com";
+const char *CLOUD_SERVER_HOST = "https://careguardpro.onrender.com";
 const char *DEVICE_ID = "CARE_S3_01";
 const char *API_AUTH_TOKEN = SECRET_API_AUTH_TOKEN;
 const char *AP_SSID = "SmartCare_Setup";
@@ -1904,7 +1904,7 @@ const char *htmlSetup = R"rawliteral(
       <label>Wi-Fi Password</label>
       <input type="password" name="pass" placeholder="Enter Wi-Fi Password">
       <label>Server Host / IP</label>
-      <input type="text" name="server" placeholder="Cloud URL or Local IP" value="https://carecuard-trong.onrender.com">
+      <input type="text" name="server" placeholder="Cloud URL or Local IP" value="https://careguardpro.onrender.com">
       <button type="submit">Save &amp; Connect</button>
     </form>
     <div class="hint">Device will restart and connect automatically.</div>
