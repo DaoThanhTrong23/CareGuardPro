@@ -1,0 +1,167 @@
+[
+  {
+    "id": "INC_DISC_1794648060235",
+    "deviceId": "sw-7f3a91",
+    "type": "DISCONNECTED",
+    "timestamp": 1794648060235,
+    "source": "WATCHDOG",
+    "status": "ACTIVE",
+    "details": "Mất tín hiệu kết nối Wi-Fi (Hết thời gian chờ phản hồi (14 giây không có tín hiệu))",
+    "gForce": 0,
+    "location": {
+      "lat": 10.7769,
+      "lng": 106.7009,
+      "address": "Mất kết nối Wi-Fi"
+    }
+  },
+  {
+    "id": "INC_DISC_1794626285883",
+    "deviceId": "CARE_S3_01",
+    "type": "DISCONNECTED",
+    "timestamp": 1794626285883,
+    "source": "WATCHDOG",
+    "status": "ACTIVE",
+    "details": "Mất tín hiệu kết nối Wi-Fi (Hết thời gian chờ phản hồi (14 giây không có tín hiệu))",
+    "gForce": 0,
+    "location": {
+      "lat": 10.7769,
+      "lng": 106.7009,
+      "address": "Mất kết nối Wi-Fi"
+    }
+  },
+  {
+    "id": "INC_DISC_1794593454632",
+    "deviceId": "CARE_S3_01",
+    "type": "DISCONNECTED",
+    "timestamp": 1794593454632,
+    "source": "WATCHDOG",
+    "status": "ACTIVE",
+    "details": "Mất tín hiệu kết nối Wi-Fi (Mô phỏng ngắt kết nối Wi-Fi kiểm thử)",
+    "gForce": 0,
+    "location": {
+      "lat": 10.7769,
+      "lng": 106.7009,
+      "address": "Mất kết nối Wi-Fi"
+    }
+  },
+  {
+    "id": "INC_1794591654322",
+    "deviceId": "CARE_S3_01",
+    "type": "FALL",
+    "timestamp": 1794591654322,
+    "source": "MOBILE_APP_TEST",
+    "status": "ACTIVE",
+    "details": "Mô phỏng thử nghiệm phát hiện ngã (Test Mode)",
+    "gForce": 3.85,
+    "location": {
+      "lat": 10.7769,
+      "lng": 106.7009,
+      "address": "Nhà riêng / Ngoài đường"
+    }
+  },
+  {
+    "id": "INC_1794591626229",
+    "deviceId": "CARE_S3_01",
+    "type": "SOS",
+    "timestamp": 1794591626229,
+    "source": "MOBILE_APP_TEST",
+    "status": "ACTIVE",
+    "details": "Mô phỏng bấm giữ nút SOS khẩn cấp (Test Mode)",
+    "gForce": 3.85,
+    "location": {
+      "lat": 10.7769,
+      "lng": 106.7009,
+      "address": "Nhà riêng / Ngoài đường"
+    }
+  },
+  {
+    "id": "INC_1794589599881",
+    "deviceId": "CARE_S3_01",
+    "type": "FALL",
+    "timestamp": 1794589599881,
+    "source": "WIFI_DIRECT",
+    "status": "ACTIVE",
+    "details": "FreeFall+GroundImpact",
+    "gForce": 3.85,
+    "location": {
+      "lat": 10.7769,
+      "lng": 106.7009,
+      "address": "Nhà riêng / Ngoài đường"
+    }
+  },
+  {
+    "id": "INC_1794589566195",
+    "deviceId": "CARE_S3_01",
+    "type": "SOS",
+    "timestamp": 1794589566195,
+    "source": "MOBILE_APP_TEST",
+    "status": "ACTIVE",
+    "details": "Mô phỏng bấm giữ nút SOS khẩn cấp (Test Mode)",
+    "gForce": 3.85,
+    "location": {
+      "lat": 10.7769,
+      "lng": 106.7009,
+      "address": "Nhà riêng / Ngoài đường"
+    }
+  },
+  {
+    "id": "INC_1794589557212",
+    "deviceId": "CARE_S3_01",
+    "type": "FALL",
+    "timestamp": 1794589557212,
+    "source": "MOBILE_APP_TEST",
+    "status": "ACTIVE",
+    "details": "Mô phỏng thử nghiệm phát hiện ngã (Test Mode)",
+    "gForce": 3.85,
+    "location": {
+      "lat": 10.7769,
+      "lng": 106.7009,
+      "address": "Nhà riêng / Ngoài đường"
+    }
+  },
+  {
+    "id": "INC_1794585600423",
+    "deviceId": "CARE_S3_01",
+    "type": "FALL",
+    "timestamp": 1794585600423,
+    "source": "SIMULATION",
+    "status": "ACTIVE",
+    "details": "Mô phỏng thử nghiệm phát hiện ngã (Test Mode)",
+    "gForce": 3.85,
+    "location": {
+      "lat": 10.7769,
+      "lng": 106.7009,
+      "address": "Nhà riêng / Ngoài đường"
+    }
+  },
+  {
+    "id": "INC_1794585231559",
+    "deviceId": "CARE_S3_01",
+    "type": "FALL",
+    "timestamp": 1794585231559,
+    "source": "WIFI_DIRECT",
+    "status": "ACTIVE",
+    "details": "FreeFall+GroundImpact",
+    "gForce": 3.85,
+    "location": {
+      "lat": 10.7769,
+      "lng": 106.7009,
+      "address": "Nhà riêng / Ngoài đường"
+    }
+  },
+  {
+    "id": "INC_1794585207492",
+    "deviceId": "CARE_S3_01",
+    "type": "FALL",
+    "timestamp": 1794585207492,
+    "source": "WIFI_DIRECT",
+    "status": "ACTIVE",
+    "details": "FreeFall+GroundImpact",
+    "gForce": 3.85,
+    "location": {
+      "lat": 10.7769,
+      "lng": 106.7009,
+      "address": "Nhà riêng / Ngoài đường"
+    }
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "elderlyName": "Người đeo thiết bị",
+  "elderlyAge": 75,
+  "elderlyGender": "Nam",
+  "bloodType": "O+",
+  "weightKg": 62,
+  "heightCm": 165,
+  "homeAddress": "123 Đường Nguyễn Trãi, Quận 5, TP. Hồ Chí Minh",
+  "medicalNotes": "Tiền sử cao huyết áp nhẹ, cần chú ý khi đứng dậy đột ngột",
+  "relativeName": "Người thân giám sát",
+  "relativeRelationship": "Con trai",
+  "emergencyPhone": "0912345678",
+  "secondaryPhone": "0987654321",
+  "relativeEmail": "nguoithan@careguard.vn",
+  "bpmMin": 50,
+  "bpmMax": 115,
+  "spo2Min": 92,
+  "tempMin": 35.5,
+  "tempMax": 38,
+  "fallSensitivity": "Standard",
+  "autoSiren": true,
+  "alertCountdownSec": 15
+}

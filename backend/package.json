@@ -1,0 +1,16 @@
+{
+  "name": "careguard-backend",
+  "version": "1.0.0",
+  "description": "Backend API, Embedded MQTT Broker, and Realtime WebSocket Hub for CareGuard Pro",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "aedes": "^1.2.0",
+    "express": "^5.3.0",
+    "mqtt": "^5.16.1",
+    "ws": "^8.22.0"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "expo": {
+    "name": "CareGuard Pro",
+    "slug": "careguard-pro-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "careguard",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F0F6FC"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.careguard.pro",
+      "buildNumber": "1",
+      "icon": "./assets/icon.png",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSBluetoothAlwaysUsageDescription": "CareGuard Pro cần quyền truy cập Bluetooth để kết nối và nhận dữ liệu sinh hiệu (nhịp tim, cảnh báo té ngã) từ đồng hồ thông minh của người cao tuổi.",
+        "NSBluetoothPeripheralUsageDescription": "CareGuard Pro sử dụng Bluetooth để làm cầu nối chuyển tiếp dữ liệu cứu hộ khẩn cấp.",
+        "NSLocationWhenInUseUsageDescription": "CareGuard Pro cần quyền vị trí để quét và ghép nối với thiết bị đồng hồ thông minh gần bạn."
+      }
+    },
+    "android": {
+      "package": "com.careguard.pro",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "permissions": [
+        "INTERNET",
+        "ACCESS_NETWORK_STATE",
+        "BLUETOOTH",
+        "BLUETOOTH_ADMIN",
+        "BLUETOOTH_SCAN",
+        "BLUETOOTH_CONNECT",
+        "BLUETOOTH_ADVERTISE",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-status-bar",
+      [
+        "react-native-ble-plx",
+        {
+          "isBackgroundEnabled": true,
+          "modes": [
+            "central"
+          ],
+          "bluetoothAlwaysPermission": "CareGuard Pro cần quyền truy cập Bluetooth để kết nối và nhận dữ liệu sinh hiệu (nhịp tim, cảnh báo té ngã) từ đồng hồ thông minh của người cao tuổi."
+        }
+      ]
+    ]
+  }
+}
