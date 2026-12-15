@@ -126,7 +126,7 @@ public:
   }
 
   void sendAlert(const char* type, float gForce, const char* details) {
-    if (!pAlertChar) return;
+    if (!deviceConnected || !pAlertChar) return;
 
     char buffer[220];
     snprintf(buffer, sizeof(buffer),
@@ -141,7 +141,7 @@ public:
   }
 
   void sendCancelAlert(const char* reason) {
-    if (!pAlertChar) return;
+    if (!deviceConnected || !pAlertChar) return;
 
     char buffer[180];
     snprintf(buffer, sizeof(buffer),

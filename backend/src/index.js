@@ -691,18 +691,32 @@ app.post('/api/devices', requireApiAuth, writeRateLimit, (req, res) => {
   res.status(201).json({ success: true, profile: newProfile, deviceId: cleanId });
 });
 
+const DEVICE_ID_REGEX = /^[A-Z0-9_-]{2,40}$/;
+
 app.get('/api/devices/:deviceId', requireReadApiAuth, (req, res) => {
-  const { deviceId } = req.params;
-  const profile = db.getDeviceProfile(deviceId);
-  const liveState = devicesState[deviceId] || { connectionType: 'OFFLINE' };
+  const cleanId = String(req.params.deviceId || '').trim().toUpperCase();
+  if (!DEVICE_ID_REGEX.test(cleanId)) {
+    return res.status(400).json({ success: false, message: 'Mã thiết bị không hợp lệ.' });
+  }
+  const profile = db.findDeviceProfile(cleanId);
+  if (!profile) {
+    return res.status(404).json({ success: false, message: `Không tìm thấy thiết bị ${cleanId}.` });
+  }
+  const liveState = devicesState[cleanId] || { connectionType: 'OFFLINE' };
   res.json({ ...profile, liveState });
 });
 
 const handleUpdateDeviceProfile = (req, res) => {
-  const { deviceId } = req.params;
-  const updated = db.updateDeviceProfile(deviceId, sanitizeProfileInput(req.body));
-  syncDeviceConfigToWatch(deviceId, updated);
-  broadcast('device_profile_updated', { deviceId, profile: updated });
+  const cleanId = String(req.params.deviceId || '').trim().toUpperCase();
+  if (!DEVICE_ID_REGEX.test(cleanId)) {
+    return res.status(400).json({ success: false, message: 'Mã thiết bị không hợp lệ.' });
+  }
+  if (!db.findDeviceProfile(cleanId)) {
+    return res.status(404).json({ success: false, message: `Không tìm thấy thiết bị ${cleanId}.` });
+  }
+  const updated = db.updateDeviceProfile(cleanId, sanitizeProfileInput(req.body));
+  syncDeviceConfigToWatch(cleanId, updated);
+  broadcast('device_profile_updated', { deviceId: cleanId, profile: updated });
   broadcast('settings_updated', updated);
   broadcast('devices_updated', { devices: db.getAllDevicesProfiles() });
   res.json({ success: true, profile: updated });
@@ -837,6 +851,10 @@ wss.on('connection', (ws, req) => {
     } catch (e) {}
   }
   ws.isAuthorized = wsAuthorized;
+  if (process.env.PROTECT_READ_API === 'true' && requiredToken && !wsAuthorized) {
+    ws.close(1008, 'Unauthorized');
+    return;
+  }
   ws.isAlive = true;
   ws.on('pong', () => {
     ws.isAlive = true;
@@ -865,12 +883,17 @@ wss.on('connection', (ws, req) => {
         }
         publishCommand(msg.data.deviceId || 'CARE_S3_01', msg.data.command);
       } else if (msg.event === 'select_device') {
-        const devId = msg.data.deviceId;
+        const devId = String(msg.data?.deviceId || '').trim().toUpperCase();
+        const profile = db.findDeviceProfile(devId);
+        if (!profile) {
+          ws.send(JSON.stringify({ event: 'error', data: { message: 'Device not found' } }));
+          return;
+        }
         ws.send(JSON.stringify({
           event: 'device_switched',
           data: {
             deviceId: devId,
-            profile: db.getDeviceProfile(devId),
+            profile,
             device: devicesState[devId] || { deviceId: devId, connectionType: 'OFFLINE' },
             history: db.getTelemetryHistory(30, devId)
           }

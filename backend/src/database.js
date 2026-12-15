@@ -30,14 +30,23 @@ let telemetryFlushTimer = null;
 let cloudSyncTimer = null;
 let cloudRestoreDone = !UPSTASH_URL || !UPSTASH_TOKEN;
 
-async function atomicWriteJson(filePath, data) {
-  const tmpPath = `${filePath}.tmp`;
-  try {
-    await fs.promises.writeFile(tmpPath, JSON.stringify(data, null, 2), 'utf8');
-    await fs.promises.rename(tmpPath, filePath);
-  } catch (e) {
-    console.error(`Loi ghi file ${path.basename(filePath)} :(`, e.message);
-  }
+const writeQueues = new Map();
+
+function atomicWriteJson(filePath, data) {
+  const payload = JSON.stringify(data, null, 2);
+  const prev = writeQueues.get(filePath) || Promise.resolve();
+  const next = prev.then(async () => {
+    const tmpPath = `${filePath}.${Date.now()}.${Math.random().toString(36).slice(2, 8)}.tmp`;
+    try {
+      await fs.promises.writeFile(tmpPath, payload, 'utf8');
+      await fs.promises.rename(tmpPath, filePath);
+    } catch (e) {
+      try { await fs.promises.unlink(tmpPath); } catch (_) {}
+      console.error(`Loi ghi file ${path.basename(filePath)} :(`, e.message);
+    }
+  });
+  writeQueues.set(filePath, next);
+  return next;
 }
 
 function scheduleCloudSync() {
@@ -226,8 +235,16 @@ function getAllDevicesProfiles() {
   return devicesProfile;
 }
 
+function findDeviceProfile(deviceId) {
+  if (!deviceId || typeof deviceId !== 'string') return null;
+  if (Object.prototype.hasOwnProperty.call(devicesProfile, deviceId)) {
+    return devicesProfile[deviceId];
+  }
+  return null;
+}
+
 function getDeviceProfile(deviceId = "CARE_S3_01") {
-  if (devicesProfile[deviceId]) {
+  if (Object.prototype.hasOwnProperty.call(devicesProfile, deviceId)) {
     return devicesProfile[deviceId];
   }
 
@@ -424,6 +441,7 @@ module.exports = {
     return incidentsList;
   },
   getAllDevicesProfiles,
+  findDeviceProfile,
   getDeviceProfile,
   createDeviceProfile,
   updateDeviceProfile,
