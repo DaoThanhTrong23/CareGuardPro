@@ -30,7 +30,7 @@ export default function HealthHistoryScreen({ serverUrl, activeDeviceId, setting
         setLogs(data);
       }
     } catch (e) {
-      console.log('Lỗi tải lịch sử đo:', e);
+      console.log('Loi tai lich su do :(', e);
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -55,7 +55,7 @@ export default function HealthHistoryScreen({ serverUrl, activeDeviceId, setting
       });
       await fetchLogs();
     } catch (e) {
-      console.log('Lỗi ghi mốc đo:', e);
+      console.log('Loi ghi moc do :(', e);
     } finally {
       setIsSnapshotting(false);
     }

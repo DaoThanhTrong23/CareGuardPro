@@ -36,7 +36,7 @@ async function atomicWriteJson(filePath, data) {
     await fs.promises.writeFile(tmpPath, JSON.stringify(data, null, 2), 'utf8');
     await fs.promises.rename(tmpPath, filePath);
   } catch (e) {
-    console.error(`[DB] Lỗi ghi file ${path.basename(filePath)}:`, e.message);
+    console.error(`Loi ghi file ${path.basename(filePath)} :(`, e.message);
   }
 }
 
@@ -55,12 +55,12 @@ function scheduleCloudSync() {
         body: JSON.stringify(['SET', CLOUD_STATE_KEY, JSON.stringify(snapshot)])
       });
       if (!res.ok) {
-        console.warn(`[DB CLOUD] Upstash Redis phản hồi mã lỗi ${res.status}`);
+        console.warn(`Upstash sync loi ${res.status} :(`);
       } else {
-        console.log('[DB CLOUD] Đã đồng bộ dữ liệu lên Upstash Redis thành công.');
+        console.log('Sync du lieu len Upstash ok');
       }
     } catch (e) {
-      console.warn('[DB CLOUD] Không thể đồng bộ bản sao lên Upstash Redis:', e.message);
+      console.warn('Khong sync duoc len Upstash :(', e.message);
     }
   }, 3000);
 }
@@ -79,15 +79,15 @@ async function restoreFromCloudIfAvailable() {
       if (body && body.result) {
         const snapshot = typeof body.result === 'string' ? JSON.parse(body.result) : body.result;
         importAllData(snapshot, false);
-        console.log('[DB CLOUD] Đã khôi phục thành công toàn bộ dữ liệu bền vững từ Upstash Redis!');
+        console.log('Da tai lai du lieu tu Upstash ok');
       } else {
-        console.log('[DB CLOUD] Upstash Redis chưa có dữ liệu cũ, sẽ khởi tạo khi có thao tác lưu đầu tiên.');
+        console.log('Upstash chua co data cu, doi luu lan dau...');
       }
     } else {
-      console.warn(`[DB CLOUD] Upstash Redis GET phản hồi mã lỗi ${res.status}`);
+      console.warn(`Doc Upstash loi ${res.status} :(`);
     }
   } catch (e) {
-    console.warn('[DB CLOUD] Không thể đọc dữ liệu từ Upstash Redis:', e.message);
+    console.warn('Khong doc duoc Upstash :(', e.message);
   } finally {
     cloudRestoreDone = true;
   }
@@ -176,9 +176,9 @@ function loadData() {
       hourlyLogsList = [];
       fs.writeFileSync(HOURLY_LOGS_FILE, JSON.stringify(hourlyLogsList, null, 2), 'utf8');
     }
-    console.log(`[DB] Đã tải CSDL (${DB_DIR}): ${Object.keys(devicesProfile).length} thiết bị, ${telemetryList.length} điểm đo, ${hourlyLogsList.length} mốc đo giờ, ${incidentsList.length} sự cố.`);
+    console.log(`Load DB xong (${Object.keys(devicesProfile).length} thiet bi, ${telemetryList.length} diem do, ${hourlyLogsList.length} moc gio, ${incidentsList.length} su co)`);
   } catch (err) {
-    console.error("[DB] Lỗi khi tải dữ liệu:", err.message);
+    console.error("Loi load DB :(", err.message);
   }
 }
 

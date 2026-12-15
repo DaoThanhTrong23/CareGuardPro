@@ -82,7 +82,7 @@ function getNativeBleManager() {
       return nativeBleManager;
     }
   } catch (e) {
-    console.warn('[BLE Native] Không thể khởi tạo BleManager:', e?.message || e);
+    console.warn('Khong khoi tao duoc BLE :(', e?.message || e);
     return null;
   }
   return null;
@@ -189,7 +189,7 @@ export const connectRealBLE = async (onTelemetry, onAlert, onStatusChange, onDis
         const data = JSON.parse(jsonStr);
         if (onTelemetry) onTelemetry(data);
       } catch (e) {
-        console.warn('[BLE] Lỗi giải mã Telemetry:', e);
+        console.warn('BLE loi doc telemetry :(', e);
       }
     });
 
@@ -202,7 +202,7 @@ export const connectRealBLE = async (onTelemetry, onAlert, onStatusChange, onDis
         const data = JSON.parse(jsonStr);
         if (onAlert) onAlert(data);
       } catch (e) {
-        console.warn('[BLE] Lỗi giải mã Alert:', e);
+        console.warn('BLE loi doc canh bao :(', e);
       }
     });
 
@@ -292,7 +292,7 @@ export const connectRealBLE = async (onTelemetry, onAlert, onStatusChange, onDis
         const data = JSON.parse(jsonStr);
         if (onTelemetry) onTelemetry(data);
       } catch (e) {
-        console.warn('[BLE Native] Lỗi giải mã Telemetry:', e);
+        console.warn('BLE native loi doc telemetry :(', e);
       }
     }
   );
@@ -307,7 +307,7 @@ export const connectRealBLE = async (onTelemetry, onAlert, onStatusChange, onDis
         const data = JSON.parse(jsonStr);
         if (onAlert) onAlert(data);
       } catch (e) {
-        console.warn('[BLE Native] Lỗi giải mã Alert:', e);
+        console.warn('BLE native loi doc canh bao :(', e);
       }
     }
   );
@@ -343,7 +343,7 @@ export const sendBleCancelCommand = async () => {
       return true;
     }
   } catch (e) {
-    console.warn('[BLE] Không thể gửi lệnh CANCEL qua BLE:', e?.message);
+    console.warn('Khong gui duoc lenh CANCEL qua BLE :(', e?.message);
   }
   return false;
 };

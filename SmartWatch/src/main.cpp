@@ -253,10 +253,7 @@ void drawFooter(const char *hint);
 void setup()
 {
   Serial.begin(115200);
-  Serial.println("\n==========================================");
-  Serial.println("     KHOI DONG SMARTCARE PRO S3 SYSTEM      ");
-  Serial.println("        Tich hop Canh bao te nga          ");
-  Serial.println("==========================================");
+  Serial.println("\n--- Khoi dong dong ho SmartCare S3 ---");
 
   pinMode(BUTTON_PIN, INPUT_PULLUP);
   pinMode(BUTTON_BOOT, INPUT_PULLUP);
@@ -290,11 +287,11 @@ void setup()
     particleSensor.setPulseAmplitudeRed(65);
     particleSensor.setPulseAmplitudeIR(50);
     particleSensor.clearFIFO();
-    Serial.println("[OK] MAX30102 khoi tao thanh cong (Che do Red+IR 50Hz RMS SpO2).");
+    Serial.println("OK! MAX30102 khoi tao thanh cong! ");
   }
   else
   {
-    Serial.println("[LOI] Khong tim thay MAX30102!");
+    Serial.println("LOI Khong tim thay MAX30102 :( ");
   }
 
   mpuFound = mpu.begin();
@@ -309,11 +306,11 @@ void setup()
     Wire.write(0x37);
     Wire.write(0x02);
     Wire.endTransmission();
-    Serial.println("[OK] MPU6050 khoi tao thanh cong (+/-8G, DLPF 21Hz) & bat I2C Bypass.");
+    Serial.println("OK! MPU6050 khoi tao thanh cong");
   }
   else
   {
-    Serial.println("[LOI] Khong tim thay MPU6050!");
+    Serial.println("LOI Khong tim thay MPU6050 :( ");
   }
 
   delay(50);
@@ -321,21 +318,21 @@ void setup()
   magFound = mag.begin();
   if (magFound)
   {
-    Serial.println("[OK] HMC5883L khoi tao thanh cong.");
+    Serial.println("OK! HMC5883L khoi tao thanh cong.");
   }
   else
   {
-    Serial.println("[LOI] Khong tim thay HMC5883L!");
+    Serial.println("LOI Khong tim thay HMC5883L :( ");
   }
 
   bmpFound = bmp.begin();
   if (bmpFound)
   {
-    Serial.println("[OK] BMP180 khoi tao thanh cong.");
+    Serial.println("OK! BMP180 khoi tao thanh cong");
   }
   else
   {
-    Serial.println("[LOI] Khong tim thay BMP180!");
+    Serial.println("LOI Khong tim thay BMP180 :(");
   }
 
   tft.fillScreen(TFT_BLACK);
@@ -344,6 +341,11 @@ void setup()
   savedSSID = preferences.getString("ssid", "");
   savedPASS = preferences.getString("pass", "");
   savedServerIP = preferences.getString("server", CLOUD_SERVER_HOST);
+  if (savedServerIP.indexOf("carecuard-trong.onrender.com") >= 0)
+  {
+    savedServerIP = CLOUD_SERVER_HOST;
+    preferences.putString("server", savedServerIP);
+  }
   String savedSens = preferences.getString("fall_sens", "Standard");
   int savedCountdown = preferences.getInt("alert_cd", 10);
   if (savedSSID == "")
@@ -366,7 +368,7 @@ void setup()
     preferences.putString("pass", savedPASS);
   }
 
-  Serial.printf("[WIFI] Bat dau ket noi WiFi: '%s'...\n", savedSSID.c_str());
+  Serial.printf("Bat dau ket noi WiFi: '%s'...\n", savedSSID.c_str());
 
   tft.drawRoundRect(10, 20, 300, 130, 8, TFT_DARKGREY);
   tft.setTextColor(TFT_WHITE, TFT_BLACK);
@@ -394,7 +396,7 @@ void setup()
     {
       MDNS.addService("http", "tcp", 80);
       mdnsStarted = true;
-      Serial.println("[MDNS] Da khoi chay http://carewatch.local");
+      Serial.println("Da khoi chay http://carewatch.local");
     }
     setupWebServer();
     tft.fillScreen(TFT_BLACK);
@@ -407,7 +409,7 @@ void setup()
   }
   else
   {
-    Serial.println("[WIFI] Ket noi that bai, bat AP Mode song song (van giu toan bo chuc nang dong ho & BLE).");
+    Serial.println("Ket noi WiFi that bai, bat AP Mode de cau hinh :(");
     startAP();
   }
 
@@ -455,7 +457,7 @@ void loop()
     if (isAPMode && !manualAPMode && WiFi.softAPgetStationNum() == 0)
     {
       stopAP();
-      Serial.println("[WIFI] Da tu dong ket noi lai Wi-Fi gia dinh & tat AP Mode!");
+      Serial.println("Da tu dong ket noi lai Wi-Fi gia dinh & tat AP Mode!");
     }
     if (!ntpConfigured)
     {
@@ -466,7 +468,7 @@ void loop()
     {
       MDNS.addService("http", "tcp", 80);
       mdnsStarted = true;
-      Serial.println("[MDNS] Da khoi chay http://carewatch.local");
+      Serial.println("Da khoi chay http://carewatch.local");
     }
 
     if (!mqttClient.connected())
@@ -491,7 +493,7 @@ void loop()
     }
     else if (!isAPMode && !apAutoSuppressed && (millis() - wifiLostSince >= 15000))
     {
-      Serial.println("[WIFI] Mat ket noi Wi-Fi > 15s, tu dong bat AP Mode SmartCare_Setup.");
+      Serial.println("Mat Wi-Fi hon 15s, tu dong bat AP SmartCare_Setup :(");
       startAP(false);
     }
 
@@ -499,7 +501,7 @@ void loop()
     if (!clientConfiguringAP && savedSSID.length() > 0 && millis() - lastWifiRetry > 30000)
     {
       lastWifiRetry = millis();
-      Serial.printf("[WIFI] Mat ket noi Wi-Fi, dang thu ket noi lai '%s'...\n", savedSSID.c_str());
+      Serial.printf("Mat Wi-Fi, dang thu ket noi lai '%s'... :(\n", savedSSID.c_str());
       WiFi.begin(savedSSID.c_str(), savedPASS.c_str());
     }
   }
@@ -575,7 +577,7 @@ void loop()
       bleGateway.sendAlert("SOS", 0.0, "Nut bam SOS khan cap");
       sendMqttAlert("SOS", 0.0, "Nut bam SOS khan cap");
       sendHttpAlert("SOS", 0.0, "Nut bam SOS khan cap");
-      Serial.println("[SOS] Kich hoat SOS khan cap bang nut bam!");
+      Serial.println("Bam giu nut -> kich hoat SOS!");
     }
     else if (duration > 50)
     {
@@ -597,12 +599,12 @@ void loop()
         {
           apAutoSuppressed = true;
           stopAP();
-          Serial.println("[AP] Nguoi dung tat AP Mode thu cong (nhan 3 lan).");
+          Serial.println("Nguoi dung tat AP Mode thu cong.");
         }
         else
         {
           apAutoSuppressed = false;
-          Serial.println("[AP] Nguoi dung bat AP Mode thu cong (nhan 3 lan).");
+          Serial.println("Nguoi dung bat AP Mode thu cong");
           startAP(true);
         }
       }
@@ -709,7 +711,7 @@ void updateMotion()
       {
         if (devFrom1G > FALL_REST_MOTION_LIMIT || totalG > 2.10)
         {
-          Serial.printf("[FALL] Phat hien dang lac thiet bi lien tuc (dev=%.2fG, G=%.2fG) -> HUY BO (khong phai te nga)!\n", devFrom1G, totalG);
+          Serial.printf("Dang lac tay (dev=%.2fG, G=%.2fG), bo qua khong phai nga\n", devFrom1G, totalG);
           fallCandidate = false;
           freeFallDetected = false;
           return;
@@ -718,7 +720,7 @@ void updateMotion()
 
       if (timeSinceImpact >= FALL_REST_OBSERVE_MS)
       {
-        Serial.printf("[FALL] >> XAC NHAN TE NGA THAT SU (dinh va dap %.2fG, nam bat dong) -> KICH HOAT! <<\n", lastFallImpactG);
+        Serial.printf("Xac nhan bi te nga (va dap %.2fG, nam yen) -> bao dong!\n", lastFallImpactG);
         fallCandidate = false;
         freeFallDetected = false;
         triggerFallAlert(lastFallImpactG, lastFallDetails.c_str());
@@ -734,7 +736,7 @@ void updateMotion()
         {
           freeFallDetected = true;
           freeFallTime = millis();
-          Serial.printf("[FALL] Phat hien bat dau roi: %.2fG\n", totalG);
+          Serial.printf("Phat hien roi tu do: %.2fG\n", totalG);
         }
       }
 
@@ -753,7 +755,7 @@ void updateMotion()
             fallCandidateTime = millis();
             lastFallImpactG = totalG;
             lastFallDetails = "FreeFall+GroundImpact";
-            Serial.printf("[FALL] Phat hien va cham: %.2fG (nguong %.2fG, sau roi %lums) -> Xac minh bat dong...\n", totalG, currentImpactThreshold, timeSinceDrop);
+            Serial.printf("Co va cham %.2fG (nguong %.2fG, sau %lums), dang doi xem co nam yen khong...\n", totalG, currentImpactThreshold, timeSinceDrop);
           }
         }
         else if (timeSinceDrop > FALL_WINDOW_MAX_MS)
@@ -769,7 +771,7 @@ void updateMotion()
         fallCandidateTime = millis();
         lastFallImpactG = totalG;
         lastFallDetails = "DirectHighImpact";
-        Serial.printf("[FALL] Phat hien va dap truc tiep: %.2fG (nguong %.2fG) -> Xac minh bat dong...\n", totalG, currentDirectShockG);
+        Serial.printf("Va dap manh truc tiep %.2fG (nguong %.2fG), dang kiem tra bat dong...\n", totalG, currentDirectShockG);
       }
     }
   }
@@ -785,7 +787,7 @@ void updateMotion()
       lastStepTime = millis();
       stepCount++;
       long stepsTaken = stepCount - initialStepsOnFall;
-      Serial.printf("[FALL] Phat hien buoc di khi dang canh bao: buoc %ld (can 2, dt=%lums)\n", stepsTaken, interval);
+      Serial.printf("Nguoi dung da buoc di lai: %ld/2 buoc (dt=%lums)\n", stepsTaken, interval);
 
       if (stepsTaken >= 2)
       {
@@ -884,7 +886,7 @@ void applyFallConfig(const String &sensitivity, int countdownSec, bool saveToNvs
     preferences.putInt("alert_cd", fallCountdownSeconds);
   }
 
-  Serial.printf("[CONFIG] Cap nhat nguong te nga: %s (FF<%.2fG, Impact>=%.2fG, Shock>=%.2fG, Countdown=%ds)\n",
+  Serial.printf("Cap nhat cau hinh te nga: %s (FF<%.2fG, Impact>=%.2fG, Shock>=%.2fG, %ds)\n",
                 fallSensitivity.c_str(), fallFreeFallThreshold, fallImpactThreshold, fallDirectShockG, fallCountdownSeconds);
 }
 
@@ -934,7 +936,7 @@ void cancelFallAlert(const char *reason, bool notifyRemote)
 {
   fallAlertActive = false;
   buzzerStop();
-  Serial.printf("[FALL] Da huy canh bao te nga: %s\n", reason);
+  Serial.printf("Da huy canh bao te nga: %s\n", reason);
 
   if (notifyRemote)
   {
@@ -958,7 +960,7 @@ void stopSOSAlert(const char *reason, bool notifyRemote)
 {
   sosScreenActive = false;
   buzzerStop();
-  Serial.printf("[SOS] Da tat SOS & coi bao dong: %s\n", reason);
+  Serial.printf("Da tat SOS: %s\n", reason);
 
   if (notifyRemote)
   {
@@ -1044,7 +1046,7 @@ void mqttCallback(char *topic, byte *payload, unsigned int length)
   {
     msg += (char)payload[i];
   }
-  Serial.printf("[MQTT] Nhan lenh tren topic [%s]: %s\n", topic, msg.c_str());
+  Serial.printf("MQTT nhan lenh (%s): %s\n", topic, msg.c_str());
 
   String action = extractJsonStringField(msg, "action");
   if (action == "UPDATE_CONFIG")
@@ -1075,14 +1077,14 @@ void reconnectMQTT()
     String lwtTopic = String(MQTT_TOPIC_PREFIX) + "/smartwatch/" + String(DEVICE_ID) + "/lwt";
     String lwtPayload = "{\"deviceId\":\"" + String(DEVICE_ID) + "\",\"status\":\"OFFLINE\",\"reason\":\"MQTT_LWT_UNEXPECTED_DISCONNECT\"}";
 
-    Serial.printf("[MQTT] Dang ket noi HiveMQ TLS (%s:%d)...\n", MQTT_BROKER, MQTT_PORT);
+    Serial.printf("Dang ket noi MQTT (%s:%d)...\n", MQTT_BROKER, MQTT_PORT);
 
     const char *mqttUser = (MQTT_USERNAME[0] != '\0') ? MQTT_USERNAME : nullptr;
     const char *mqttPass = (MQTT_PASSWORD[0] != '\0') ? MQTT_PASSWORD : nullptr;
 
     if (mqttClient.connect(clientId.c_str(), mqttUser, mqttPass, lwtTopic.c_str(), 1, true, lwtPayload.c_str()))
     {
-      Serial.println("[MQTT] >> DA KET NOI HIVEMQ TLS 8883 + LWT THANH CONG! <<");
+      Serial.println("OK! Ket noi MQTT thanh cong");
 
       String birthPayload = "{\"deviceId\":\"" + String(DEVICE_ID) + "\",\"status\":\"ONLINE\"}";
       mqttClient.publish(lwtTopic.c_str(), birthPayload.c_str(), true);
@@ -1092,7 +1094,7 @@ void reconnectMQTT()
     }
     else
     {
-      Serial.printf("[MQTT] Ket noi HiveMQ TLS that bai, rc=%d. Thu lai sau.\n", mqttClient.state());
+      Serial.printf("Ket noi MQTT that bai (rc=%d), thu lai sau :(\n", mqttClient.state());
     }
   }
 }
@@ -1112,7 +1114,7 @@ void sendMqttTelemetry()
            stepCount, caloriesBurned, currentActivity.c_str(), cachedHeadingDeg);
   snprintf(topic, sizeof(topic), "%s/smartwatch/%s/telemetry", MQTT_TOPIC_PREFIX, DEVICE_ID);
   mqttClient.publish(topic, json);
-  Serial.printf("[MQTT] Telemetry OK | BPM: %d | SpO2: %d%% | Temp: %.1f C\n", fingerDetected ? beatAvg : 0, fingerDetected ? spo2 : 0, cachedTemp);
+  Serial.printf("Gui MQTT ok | BPM=%d, SpO2=%d%%, Temp=%.1f C\n", fingerDetected ? beatAvg : 0, fingerDetected ? spo2 : 0, cachedTemp);
 }
 
 void sendMqttAlert(const char *type, float gForce, const char *details)
@@ -1126,7 +1128,7 @@ void sendMqttAlert(const char *type, float gForce, const char *details)
            DEVICE_ID, type, gForce, details);
   snprintf(topic, sizeof(topic), "%s/smartwatch/%s/alert", MQTT_TOPIC_PREFIX, DEVICE_ID);
   mqttClient.publish(topic, json);
-  Serial.printf("[MQTT] Phat canh bao %s (%.2fG) thanh cong qua HiveMQ TLS!\n", type, gForce);
+  Serial.printf("Da gui canh bao %s (%.2fG) qua MQTT\n", type, gForce);
 }
 
 void sendMqttCancel(const char *reason)
@@ -1140,7 +1142,7 @@ void sendMqttCancel(const char *reason)
            DEVICE_ID, reason);
   snprintf(topic, sizeof(topic), "%s/smartwatch/%s/alert", MQTT_TOPIC_PREFIX, DEVICE_ID);
   mqttClient.publish(topic, json);
-  Serial.println("[MQTT] Phat tin hieu huy canh bao thanh cong qua HiveMQ TLS!");
+  Serial.println("Da gui huy canh bao qua MQTT");
 }
 
 void enqueueHttpPost(const char *endpoint, const char *jsonPayload, bool priority)
@@ -1280,7 +1282,7 @@ void displayFallAlert()
     sosStartTime = millis();
     buzzerStop();
     tft.fillScreen(TFT_BLACK);
-    Serial.println("[FALL] >> HET GIO DEM NGUOC! KICH HOAT SOS NGUY CAP! <<");
+    Serial.println("Het gio dem nguoc, chuyen sang SOS khan cap!");
     return;
   }
 
@@ -1598,7 +1600,7 @@ void updateHealthSensors()
               else
                 spo2 = (spo2 * 3 + calculatedSpO2) / 4;
 
-              Serial.printf("[PPG] BPM=%d | R_raw=%.3f | R_cal=%.3f | SpO2=%d%%\n",
+              Serial.printf("Do nhip tim: BPM=%d, R_raw=%.3f, R_cal=%.3f, SpO2=%d%%\n",
                             beatAvg, R_raw, R_cal, spo2);
             }
           }
@@ -1945,7 +1947,7 @@ void setupWebServer()
 
   server.on("/cancel_alert", HTTP_POST, []()
             {
-    Serial.println("[HTTP] >> NHAN LENH HUY CANH BAO TU WEB/APP! <<");
+    Serial.println("Nhan lenh huy canh bao tu web/app");
     if (fallAlertActive)
     {
       cancelFallAlert("Nguoi than huy tu xa", false);
@@ -1983,7 +1985,7 @@ void setupWebServer()
                     { server.send(200, "text/html", isAPMode ? htmlSetup : getDashboardHTML()); });
 
   server.begin();
-  Serial.println("[HTTP] Web Server da khoi chay.");
+  Serial.println("Web server cuc bo da bat");
 }
 
 void stopAP()
@@ -2019,6 +2021,6 @@ void startAP(bool manual)
   tft.drawCentreString("Nhan 3 lan BOOT de tat/mo AP", 160, 126, 2);
 
   setupWebServer();
-  Serial.printf("[AP] Phat SoftAP bao mat WPA2: %s / Pass: %s (192.168.4.1)\n", AP_SSID, AP_PASSWORD);
+  Serial.printf("Da bat AP: %s | Pass: %s (192.168.4.1)\n", AP_SSID, AP_PASSWORD);
   uiBannerUntil = millis() + 2200;
 }

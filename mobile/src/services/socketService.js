@@ -52,7 +52,7 @@ export const connectSocket = (serverUrl = DEFAULT_HOST, onEvent) => {
           try { socket.close(); } catch (e) {}
           return;
         }
-        console.log('[Mobile WS] Đã kết nối WebSocket tới Backend');
+        console.log('Mobile WS: ket noi server ok');
         if (onEvent) onEvent('connected', { url: wsUrl });
       };
 
@@ -62,7 +62,7 @@ export const connectSocket = (serverUrl = DEFAULT_HOST, onEvent) => {
           const { event: eventName, data } = JSON.parse(event.data);
           if (onEvent) onEvent(eventName, data);
         } catch (e) {
-          console.warn('[Mobile WS] Lỗi giải mã message:', e);
+          console.warn('Mobile WS: loi doc du lieu :(', e);
         }
       };
 
@@ -74,7 +74,7 @@ export const connectSocket = (serverUrl = DEFAULT_HOST, onEvent) => {
 
       socket.onerror = (err) => {
         if (myEpoch !== connectionEpoch) return;
-        console.warn('[Mobile WS] WebSocket status:', err?.message || 'reconnecting');
+        console.warn('Mobile WS: loi ket noi :(', err?.message || 'dang thu ket noi lai');
       };
     } catch (err) {
       if (myEpoch !== connectionEpoch) return;

@@ -31,7 +31,7 @@ export async function triggerLocalEmergencyNotification(title, body, data = {}) 
       trigger: null,
     });
   } catch (err) {
-    console.warn('[NOTIF] Lỗi kích hoạt thông báo cục bộ:', err.message);
+    console.warn('Loi thong bao cuc bo :(', err.message);
   }
 }
 
@@ -40,7 +40,7 @@ export async function cancelLocalEmergencyNotifications() {
     Vibration.cancel();
     await Notifications.dismissAllNotificationsAsync();
   } catch (err) {
-    console.warn('[NOTIF] Lỗi hủy thông báo cục bộ:', err.message);
+    console.warn('Loi tat thong bao cuc bo :(', err.message);
   }
 }
 
@@ -70,7 +70,7 @@ export async function registerForPushNotificationsAsync(serverUrl) {
     }
 
     if (finalStatus !== 'granted') {
-      console.warn('Người dùng chưa cấp quyền nhận thông báo đẩy!');
+      console.warn('Chua duoc cap quyen thong bao day :(');
       return null;
     }
 
@@ -78,7 +78,7 @@ export async function registerForPushNotificationsAsync(serverUrl) {
       const projectId = Constants?.expoConfig?.extra?.eas?.projectId ?? Constants?.easConfig?.projectId;
       const pushTokenData = await Notifications.getExpoPushTokenAsync(projectId ? { projectId } : undefined);
       token = pushTokenData.data;
-      console.log('[PUSH] Expo Push Token nhận được:', token);
+      console.log('Lay duoc Expo Push Token:', token);
 
       if (serverUrl && token) {
         await fetch(`${serverUrl}/api/notifications/register-token`, {
@@ -97,10 +97,10 @@ export async function registerForPushNotificationsAsync(serverUrl) {
         });
       }
     } catch (e) {
-      console.warn('Lỗi lấy push token:', e.message);
+      console.warn('Loi lay push token :(', e.message);
     }
   } else {
-    console.log('[PUSH] Đang chạy trên môi trường giả lập (Simulator/Web). Cần máy thật để nhận Push Token từ APNs/FCM.');
+    console.log('Dang chay may ao nen khong lay duoc Push Token :(');
   }
 
   return token;

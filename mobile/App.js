@@ -25,7 +25,7 @@ class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error, errorInfo) {
-    console.error('[App Crash Error]:', error, errorInfo);
+    console.error('App bi crash :(', error, errorInfo);
   }
 
   render() {
@@ -139,7 +139,7 @@ function MainApp() {
         }
       }
     } catch (e) {
-      console.warn('Lỗi làm mới dữ liệu:', e);
+      console.warn('Loi lam moi du lieu :(', e);
     } finally {
       setIsRefreshing(false);
     }
@@ -246,7 +246,7 @@ function MainApp() {
         }
       });
     } catch (err) {
-      console.warn('Socket connect catch:', err);
+      console.warn('Ket noi socket loi :(', err);
     }
 
     return () => {
@@ -289,7 +289,7 @@ function MainApp() {
         await handleSelectDevice(cleanId);
       }
     } catch (e) {
-      console.warn('Lỗi khi thêm thiết bị:', e);
+      console.warn('Loi them thiet bi :(', e);
     }
 
     setIsAddDeviceModalVisible(false);
@@ -327,7 +327,7 @@ function MainApp() {
                 Alert.alert('Lỗi', data?.message || 'Không thể xóa thiết bị.');
               }
             } catch (e) {
-              console.warn('Lỗi khi xóa thiết bị:', e);
+              console.warn('Loi xoa thiet bi :(', e);
             }
           }
         }
@@ -380,7 +380,7 @@ function MainApp() {
         setSettings(data.profile);
       }
     } catch (e) {
-      console.warn('Loi cap nhat settings:', e);
+      console.warn('Loi cap nhat settings :(', e);
     }
   };
 

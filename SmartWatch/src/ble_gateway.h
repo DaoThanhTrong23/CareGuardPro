@@ -30,11 +30,11 @@ private:
     ServerCallbacks(BleGateway* gw) : gateway(gw) {}
     void onConnect(BLEServer* pServer) {
       gateway->deviceConnected = true;
-      Serial.println("[BLE] Da co dien thoai (Companion Gateway) ket noi!");
+      Serial.println("BLE: da ket noi voi dien thoai");
     }
     void onDisconnect(BLEServer* pServer) {
       gateway->deviceConnected = false;
-      Serial.println("[BLE] Dien thoai da ngat ket noi. Phat quang ba tiep tuc...");
+      Serial.println("BLE: dien thoai ngat ket noi, phat lai quang ba :(");
       pServer->startAdvertising();
     }
   };
@@ -46,11 +46,11 @@ private:
     void onWrite(BLECharacteristic *pCharacteristic) {
       std::string rxValue = pCharacteristic->getValue();
       if (rxValue.length() > 0) {
-        Serial.print("[BLE] Nhan lenh tu dien thoai: ");
+        Serial.print("BLE nhan lenh: ");
         Serial.println(rxValue.c_str());
         if (rxValue.find("CANCEL") != std::string::npos || rxValue.find("cancel") != std::string::npos) {
           gateway->cancelRequested = true;
-          Serial.println("[BLE] >> DA NHAN LENH HUY CANH BAO TU DIEN THOAI! <<");
+          Serial.println("BLE: nhan lenh huy canh bao tu dien thoai");
         }
       }
     }
@@ -62,7 +62,7 @@ public:
       deviceId = String(devId);
     }
     const char* nameToUse = (bleName && bleName[0] != '\0') ? bleName : "CareWatch_BLE";
-    Serial.printf("[BLE] Khoi tao BLE GATT Server: %s (ID: %s)...\n", nameToUse, deviceId.c_str());
+    Serial.printf("Khoi tao BLE: %s (%s)\n", nameToUse, deviceId.c_str());
     BLEDevice::init(nameToUse);
     BLEDevice::setMTU(256);
 
@@ -97,7 +97,7 @@ public:
     pAdvertising->setMinPreferred(0x06);
     pAdvertising->setMinPreferred(0x12);
     BLEDevice::startAdvertising();
-    Serial.println("[BLE] Vong tay dang phat song BLE thanh cong.");
+    Serial.println("BLE: dang phat song ok");
   }
 
   bool isConnected() const {
@@ -136,7 +136,7 @@ public:
 
     pAlertChar->setValue(buffer);
     pAlertChar->notify();
-    Serial.print("[BLE] Da ban tin canh bao khan cap sang dien thoai: ");
+    Serial.print("BLE gui canh bao: ");
     Serial.println(buffer);
   }
 
@@ -151,7 +151,7 @@ public:
 
     pAlertChar->setValue(buffer);
     pAlertChar->notify();
-    Serial.println("[BLE] Da ban tin huy canh bao sang dien thoai.");
+    Serial.println("BLE da gui tin huy canh bao");
   }
 };
 

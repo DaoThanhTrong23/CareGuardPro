@@ -18,7 +18,7 @@ const MQTT_TLS_REJECT_UNAUTHORIZED = process.env.MQTT_TLS_REJECT_UNAUTHORIZED ==
 async function initMQTT(port = 1883, onMessage) {
 
   try {
-    console.log(`[MQTT CLOUD] Đang kết nối tới HiveMQ TLS Broker: ${CLOUD_BROKER_URL}...`);
+    console.log(`Dang ket noi HiveMQ: ${CLOUD_BROKER_URL}...`);
     const mqttOptions = {
       clientId: `careguard_backend_${Math.random().toString(16).substring(2, 8)}`,
       clean: true,
@@ -32,7 +32,7 @@ async function initMQTT(port = 1883, onMessage) {
     cloudMqttClient = mqtt.connect(CLOUD_BROKER_URL, mqttOptions);
 
     cloudMqttClient.on('connect', () => {
-      console.log(`[MQTT CLOUD] ĐÃ KẾT NỐI THÀNH CÔNG VỚI HIVEMQ TLS (${CLOUD_BROKER_URL})!`);
+      console.log(`Ket noi HiveMQ ok (${CLOUD_BROKER_URL})`);
 
       cloudMqttClient.subscribe([
         `${TOPIC_PREFIX}/smartwatch/+/telemetry`,
@@ -40,7 +40,7 @@ async function initMQTT(port = 1883, onMessage) {
         `${TOPIC_PREFIX}/smartwatch/+/lwt`
       ], { qos: 1 }, (err) => {
         if (!err) {
-          console.log(`[MQTT CLOUD] Đã subscribe topics riêng (QoS 1): ${TOPIC_PREFIX}/smartwatch/+/(telemetry|alert|lwt)`);
+          console.log(`Da sub topic: ${TOPIC_PREFIX}/smartwatch/+/(telemetry|alert|lwt)`);
         }
       });
     });
@@ -50,14 +50,14 @@ async function initMQTT(port = 1883, onMessage) {
     });
 
     cloudMqttClient.on('error', (err) => {
-      console.warn(`[MQTT CLOUD] Cảnh báo kết nối Cloud:`, err.message);
+      console.warn(`Loi MQTT cloud :(`, err.message);
     });
 
     cloudMqttClient.on('offline', () => {
-      console.log(`[MQTT CLOUD] Mất kết nối tạm thời với HiveMQ Cloud. Đang tự động kết nối lại...`);
+      console.log(`Mat ket noi HiveMQ, dang thu ket noi lai... :(`);
     });
   } catch (err) {
-    console.error(`[MQTT CLOUD] Lỗi khởi tạo Cloud MQTT:`, err.message);
+    console.error(`Khoi tao MQTT cloud that bai :(`, err.message);
   }
 
   try {
@@ -65,19 +65,19 @@ async function initMQTT(port = 1883, onMessage) {
     mqttNetServer = net.createServer(aedesBroker.handle);
 
     mqttNetServer.listen(port, '0.0.0.0', () => {
-      console.log(`[MQTT LOCAL] Máy chủ MQTT Aedes tích hợp đang chạy trên cổng ${port}`);
+      console.log(`MQTT local (Aedes) dang chay o cong ${port}`);
     });
 
     mqttNetServer.on('error', (err) => {
       if (err.code === 'EADDRINUSE') {
-        console.log(`[MQTT LOCAL] Cổng ${port} đã có dịch vụ khác chiếm. Tiếp tục sử dụng HiveMQ Cloud.`);
+        console.log(`Cong ${port} bi chiem roi, dung MQTT cloud thoi :(`);
       } else {
-        console.error('[MQTT LOCAL] Lỗi Net Server:', err.message);
+        console.error('Loi MQTT local server :(', err.message);
       }
     });
 
     aedesBroker.on('client', (client) => {
-      console.log(`[MQTT LOCAL] Thiết bị nội bộ đã kết nối: ${client ? client.id : 'Unknown'}`);
+      console.log(`MQTT local: client vao (${client ? client.id : 'Unknown'})`);
     });
 
     aedesBroker.on('clientDisconnect', (client) => {
@@ -87,7 +87,7 @@ async function initMQTT(port = 1883, onMessage) {
         localClientDeviceMap.delete(client.id);
       }
       const targetDevId = mappedDeviceId || clientId;
-      console.log(`[MQTT LOCAL] Thiết bị nội bộ đã ngắt kết nối: ${clientId} (deviceId=${targetDevId})`);
+      console.log(`MQTT local: ${clientId} (${targetDevId}) ngat ket noi :(`);
       if (targetDevId && targetDevId !== 'Unknown' && onMessage) {
         onMessage(targetDevId, 'disconnect', { reason: 'MQTT_SOCKET_CLOSED' }, 'WIFI_MQTT');
       }
@@ -100,7 +100,7 @@ async function initMQTT(port = 1883, onMessage) {
 
     return aedesBroker;
   } catch (err) {
-    console.error('[MQTT LOCAL] Không thể khởi động Local MQTT Broker:', err.message);
+    console.error('Khong bat duoc MQTT local :(', err.message);
   }
 }
 
@@ -168,8 +168,8 @@ function publishCommand(deviceId, command) {
   if (cloudMqttClient && cloudMqttClient.connected) {
     const cloudTopic = `${TOPIC_PREFIX}/smartwatch/${deviceId}/control`;
     cloudMqttClient.publish(cloudTopic, payload, { qos: 1, retain: false }, (err) => {
-      if (err) console.error(`[MQTT CLOUD] Lỗi gửi lệnh:`, err.message);
-      else console.log(`[MQTT CLOUD] Đã gửi lệnh (QoS 1) xuống ${deviceId} qua ${cloudTopic}:`, payload);
+      if (err) console.error(`Gui lenh MQTT cloud that bai :(`, err.message);
+      else console.log(`Da gui lenh xuong ${deviceId} (${cloudTopic}):`, payload);
     });
   }
 
@@ -187,7 +187,7 @@ function publishCommand(deviceId, command) {
         topic: localTopic,
         payload: Buffer.from(payload)
       }, (err) => {
-        if (!err) console.log(`[MQTT LOCAL] Đã gửi lệnh xuống ${deviceId} qua ${localTopic}`);
+        if (!err) console.log(`Da gui lenh MQTT local xuong ${deviceId} (${localTopic})`);
       });
     });
   }

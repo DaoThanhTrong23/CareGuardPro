@@ -39,7 +39,7 @@ class SocketClient {
       this.ws = new WebSocket(WS_URL);
 
       this.ws.onopen = () => {
-        console.log('[WebSocket] Đã kết nối tới Backend CareGuard');
+        console.log('WS: da ket noi server ok');
         const callbacks = this.listeners.get('ws_status') || [];
         callbacks.forEach((cb) => cb(true));
       };
@@ -50,19 +50,19 @@ class SocketClient {
           const callbacks = this.listeners.get(eventName) || [];
           callbacks.forEach((cb) => cb(data));
         } catch (e) {
-          console.warn('[WebSocket] Lỗi phân tích gói tin:', e);
+          console.warn('WS: loi doc goi tin :(', e);
         }
       };
 
       this.ws.onclose = () => {
-        console.log('[WebSocket] Mất kết nối. Đang thử kết nối lại sau 2.5s...');
+        console.log('WS: mat ket noi, thu ket noi lai sau 2.5s... :(');
         const callbacks = this.listeners.get('ws_status') || [];
         callbacks.forEach((cb) => cb(false));
         setTimeout(() => this.connect(), 2500);
       };
 
       this.ws.onerror = (err) => {
-        console.warn('[WebSocket] Lỗi kết nối:', err.message);
+        console.warn('WS: loi ket noi :(', err.message);
       };
     } catch (e) {
       setTimeout(() => this.connect(), 3000);

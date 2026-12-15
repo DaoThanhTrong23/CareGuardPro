@@ -37,7 +37,7 @@ export default function EmergencyModal({ activeAlert, settings, onClose }) {
         oscillatorRef.current = osc;
       }
     } catch (e) {
-      console.warn("Không thể phát âm thanh tự động (chờ tương tác người dùng):", e);
+      console.warn("Khong tu phat am thanh duoc :(", e);
     }
 
     return () => {

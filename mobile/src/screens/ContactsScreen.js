@@ -37,7 +37,7 @@ export default function ContactsScreen({ settings, onUpdateSettings }) {
 
   const handleCall = (phone) => {
     if (!phone) return;
-    Linking.openURL(`tel:${phone}`).catch((err) => console.log('Không thể quay số:', err));
+    Linking.openURL(`tel:${phone}`).catch((err) => console.log('Khong goi dien duoc :(', err));
   };
 
   const emergencyContacts = [

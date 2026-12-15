@@ -57,7 +57,7 @@ function broadcast(event, data) {
 async function sendPushNotification({ title, body, data = {}, priority = 'high' }) {
   const tokens = db.getPushTokens();
   if (!tokens || tokens.length === 0) {
-    console.log(`[PUSH] Chưa có điện thoại nào đăng ký Push Token (chạy Expo Go trên máy thật để nhận Push).`);
+    console.log(`Chua co push token nao de gui`);
     return;
   }
 
@@ -83,9 +83,9 @@ async function sendPushNotification({ title, body, data = {}, priority = 'high' 
       body: JSON.stringify(messages),
     });
     const resData = await response.json();
-    console.log(`[PUSH] Đã gửi thông báo đẩy tới ${tokens.length} điện thoại. Kết quả:`, resData);
+    console.log(`Gui push ok toi ${tokens.length} may:`, resData);
   } catch (err) {
-    console.error(`[PUSH] Lỗi gửi push notification:`, err.message);
+    console.error(`Loi gui push :(`, err.message);
   }
 }
 
@@ -236,7 +236,7 @@ function markDeviceOffline(deviceId, reason = "Mất tín hiệu kết nối Wi-
     message: `Đồng hồ của ${elderlyName} (${deviceId}) không còn kết nối Wi-Fi!`
   };
 
-  console.log(`[WATCHDOG] CẢNH BÁO MẤT KẾT NỐI: ${offlineAlert.message} (Lý do: ${reason})`);
+  console.log(`Mat ket noi: ${offlineAlert.message} (${reason}) :(`);
 
   broadcast('connection_alert', offlineAlert);
   broadcast('device_status', offlineAlert);
@@ -298,7 +298,7 @@ function handleIncomingData(deviceId, messageType, payload, source = "WIFI_MQTT"
       timestamp: Date.now(),
       message: `Đồng hồ của ${elderlyName} đã kết nối lại ${device.connectionType === 'WIFI' ? 'Wi-Fi' : 'Cầu nối 4G'}.`
     };
-    console.log(`[WATCHDOG] KẾT NỐI LẠI THÀNH CÔNG: ${restoredInfo.message}`);
+    console.log(`Ket noi lai ok: ${restoredInfo.message}`);
     broadcast('connection_restored', restoredInfo);
     broadcast('device_status', restoredInfo);
   }
@@ -345,7 +345,7 @@ function handleIncomingData(deviceId, messageType, payload, source = "WIFI_MQTT"
       reason: payload?.reason || 'Người dùng hủy trên vòng tay hoặc tự đứng dậy bước đi',
       timestamp: now
     };
-    console.log(`[ALERT] ĐÃ ĐỒNG BỘ HỦY CẢNH BÁO CHO ${deviceId}: ${cancelInfo.reason}`);
+    console.log(`Da huy canh bao cho ${deviceId}: ${cancelInfo.reason}`);
     broadcast('alert_cancelled', cancelInfo);
   }
 
@@ -355,7 +355,7 @@ function handleIncomingData(deviceId, messageType, payload, source = "WIFI_MQTT"
     const prev = lastAlertDispatch[deviceId];
 
     if (prev && prev.type === alertType && (now - prev.timestamp < ALERT_DEDUP_WINDOW_MS) && device.activeAlert) {
-      console.log(`[ALERT DEDUP] Bỏ qua gói cảnh báo trùng ${alertType} từ ${deviceId} qua ${source}`);
+      console.log(`Bo qua canh bao trung ${alertType} tu ${deviceId} (${source})`);
       return;
     }
 
@@ -386,7 +386,7 @@ function handleIncomingData(deviceId, messageType, payload, source = "WIFI_MQTT"
     };
 
     db.saveIncident(incident);
-    console.log(`[ALERT] BÁO ĐỘNG KHẨN CẤP: ${alertType} (${incident.gForce}G) từ thiết bị ${deviceId} qua ${source}!`);
+    console.log(`Bao dong ${alertType} (${incident.gForce}G) tu ${deviceId} (${source})`);
     broadcast('emergency_alert', { deviceId, incident, activeAlert: device.activeAlert });
 
     const pName = profile?.elderlyName || deviceId;
@@ -427,7 +427,7 @@ function syncDeviceConfigToWatch(deviceId, profile) {
   };
   enqueuePendingCommand(deviceId, cmd, false);
   publishCommand(deviceId, cmd);
-  console.log(`[CONFIG SYNC] Đã đẩy cấu hình (${cmd.fallSensitivity}, ${cmd.alertCountdownSec}s) xuống ${deviceId}`);
+  console.log(`Day cau hinh (${cmd.fallSensitivity}, ${cmd.alertCountdownSec}s) xuong ${deviceId}`);
 }
 
 const IS_CLOUD_ENV = Boolean(process.env.RENDER || process.env.RAILWAY_ENVIRONMENT || process.env.FLY_APP_NAME);
@@ -481,7 +481,7 @@ function cancelAlertForDevice(deviceId = "CARE_S3_01", reason = "Người thân 
       const clientReq = http.request(
         { hostname: dev.ip, port: 80, path: '/cancel_alert', method: 'POST', timeout: 1000 },
         () => {
-          console.log(`[HTTP TO WATCH] Đã gửi lệnh hủy trực tiếp (POST) tới đồng hồ tại http://${dev.ip}/cancel_alert`);
+          console.log(`Da gui huy truc tiep toi http://${dev.ip}/cancel_alert`);
         }
       );
       clientReq.on('error', () => {});
@@ -497,7 +497,7 @@ app.post('/api/telemetry', requireApiAuth, (req, res) => {
 
   const cmd = dequeuePendingCommand(deviceId);
   if (cmd) {
-    console.log(`[DISPATCH] Gửi lệnh ${cmd.action} về đồng hồ qua phản hồi Telemetry.`);
+    console.log(`Gui kem lenh ${cmd.action} ve dong ho qua HTTP`);
   }
 
   res.json({ success: true, timestamp: Date.now(), command: cmd });
@@ -615,7 +615,7 @@ function performHourlySnapshot() {
 
     db.saveHourlyLog(logEntry);
     broadcast('new_hourly_log', logEntry);
-    console.log(`[HOURLY LOG] Đã lưu lịch sử ${timeStr} cho ${deviceId} (${status}): BPM=${bpm}, SpO2=${spo2}%`);
+    console.log(`Luu moc gio ${timeStr} cho ${deviceId} (${status}): BPM=${bpm}, SpO2=${spo2}%`);
   });
 }
 
@@ -638,7 +638,7 @@ app.post('/api/notifications/register-token', requireApiAuth, writeRateLimit, (r
     return res.status(400).json({ success: false, message: "Thiếu push token." });
   }
   const ok = db.registerPushToken(token, deviceInfo);
-  console.log(`[PUSH] Đã đăng ký push token thành công: ${token.substring(0, 22)}...`);
+  console.log(`Da luu push token: ${token.substring(0, 22)}...`);
   res.json({ success: ok, message: "Đã lưu push token thành công." });
 });
 
@@ -684,7 +684,7 @@ app.post('/api/devices', requireApiAuth, writeRateLimit, (req, res) => {
     };
   }
 
-  console.log(`[DEVICE] Đã thêm thiết bị mới: ${cleanId} - Người đeo: ${newProfile.elderlyName}`);
+  console.log(`Them thiet bi: ${cleanId} (${newProfile.elderlyName})`);
   broadcast('device_added', { deviceId: cleanId, profile: newProfile });
   broadcast('devices_updated', { devices: db.getAllDevicesProfiles() });
 
@@ -737,7 +737,7 @@ app.delete('/api/devices/:deviceId', requireApiAuth, writeRateLimit, (req, res) 
     delete devicesState[deviceId];
   }
 
-  console.log(`[DEVICE] Đã xóa thiết bị: ${deviceId}. Thiết bị kích hoạt hiện tại: ${result.activeDeviceId}`);
+  console.log(`Da xoa thiet bi ${deviceId} (hien tai: ${result.activeDeviceId})`);
   broadcast('device_deleted', { deviceId, activeDeviceId: result.activeDeviceId });
   broadcast('devices_updated', { devices: result.remainingDevices, activeDeviceId: result.activeDeviceId });
 
@@ -841,7 +841,7 @@ wss.on('connection', (ws, req) => {
   ws.on('pong', () => {
     ws.isAlive = true;
   });
-  console.log('[WebSocket] Client Web/Mobile đã kết nối');
+  console.log('WS: client moi ket noi');
 
   ws.send(JSON.stringify({
     event: 'init_state',
@@ -880,7 +880,7 @@ wss.on('connection', (ws, req) => {
   });
 
   ws.on('close', () => {
-    console.log('[WebSocket] Client đã đóng kết nối');
+    console.log('WS: client da thoat');
   });
 });
 
@@ -912,12 +912,7 @@ Promise.resolve(db.ready)
   .finally(() => {
     ensureDevicesStateFromProfiles();
     server.listen(PORT, '0.0.0.0', () => {
-      console.log(`=======================================================`);
-      console.log(`  CAREGUARD PRO IOT BACKEND & MQTT BROKER RUNNING!     `);
-      console.log(`  - MQTT Broker Port: ${MQTT_LOCAL_PORT}               `);
-      console.log(`  - REST API Port:    http://localhost:${PORT}/api     `);
-      console.log(`  - WebSocket Server: ws://localhost:${PORT}           `);
-      console.log(`  - BLE Gateway:      http://localhost:${PORT}/api/gateway/ble-telemetry`);
-      console.log(`=======================================================`);
+      console.log(`Server dang chay o http://localhost:${PORT}`);
+      console.log(`WebSocket: ws://localhost:${PORT} | MQTT local: ${MQTT_LOCAL_PORT}`);
     });
   });
